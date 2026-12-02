@@ -1,0 +1,14 @@
+/*
+ * iOS Safari (and the installed PWA) zooms the page when a field with a font size
+ * below 16px gets focus. Fields get 16px on iOS only, so the zoom never happens and
+ * pinch-to-zoom keeps working. Unlayered, so it wins over Tailwind's text-* utilities.
+ * Kept in its own file so merges from upstream do not touch it.
+ */
+@supports (-webkit-touch-callout: none) {
+	input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+	textarea,
+	select,
+	[contenteditable]:not([contenteditable="false"]) {
+		font-size: 16px;
+	}
+}

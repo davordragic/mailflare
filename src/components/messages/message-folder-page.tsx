@@ -5,7 +5,7 @@ import { confirmDestructive, alertDialog } from "@/components/ui/confirm-dialog"
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { Archive, Calendar04, ChevronLeft, ChevronRight, ListFilter, Mail, MailOpen, Trash2 } from "@/components/icons";
+import { Calendar04, ChevronLeft, ChevronRight, ListFilter, Mail, MailOpen, Trash2 } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -292,10 +292,10 @@ function MessageListRowComponent({
 					onTrigger: () => void runRowAction(read ? "unread" : "read").catch(() => undefined),
 				}}
 				endAction={{
-					label: t("common.archive"),
-					icon: Archive,
-					className: "bg-emerald-600",
-					onTrigger: () => void runRowAction("archive").catch(() => undefined),
+					label: t("common.delete"),
+					icon: Trash2,
+					className: "bg-danger",
+					onTrigger: () => void runRowAction("trash").catch(() => undefined),
 				}}
 			>
 				{compactRow}

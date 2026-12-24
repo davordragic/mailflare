@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Loader2, MailPlus } from "@/components/icons";
 import { usePathname, useRouter } from "next/navigation";
+import { isOpenMessageRoute } from "@/components/compose/compose-button-utils";
 import { ComposeForm } from "@/components/compose/compose-form";
 import { useCompose } from "@/components/compose/compose-context";
 import type { ComposeNotice, ComposeNoticeAction } from "@/components/compose/compose-context";
@@ -128,7 +129,7 @@ export function FloatingComposer({ showButton = false }: { showButton?: boolean 
 	const { mobileOpen } = useSidebar();
 	return (
 		<>
-			{showButton && !open && !mobileOpen && (
+			{showButton && !open && !mobileOpen && !isOpenMessageRoute(pathname) && (
 				<button
 					type="button"
 					onClick={() => openComposer()}
